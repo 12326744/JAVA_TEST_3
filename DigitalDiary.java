@@ -8,18 +8,16 @@ public class DigitalDiary {
 
         try {
             File file = new File(fileName);
-
             if (!file.exists()) {
                 file.createNewFile();
             }
+            
+            FileOutputStream fos = new FileOutputStream(fileName, true);
+            
+            String message = note + "\n";
 
-
-            FileWriter fw = new FileWriter(fileName, true);
-            BufferedWriter bw = new BufferedWriter(fw);
-
-            bw.write(note);
-            bw.newLine();
-            bw.close();
+            fos.write(message.getBytes());
+            fos.close();
 
         } catch (IOException e) {
             System.out.println("Error: Could not save note.");
@@ -29,18 +27,16 @@ public class DigitalDiary {
     public void createBackup(String sourceFile, String backupFile) {
 
         try {
-            BufferedReader br = new BufferedReader(new FileReader(sourceFile));
-            BufferedWriter bw = new BufferedWriter(new FileWriter(backupFile));
+            FileInputStream fis = new FileInputStream(sourceFile);
+            FileOutputStream fos = new FileOutputStream(backupFile);
 
-            String line;
-
-            while ((line = br.readLine()) != null) {
-                bw.write(line);
-                bw.newLine();
+            int data;
+            while ((data = fis.read()) != -1) {
+                fos.write(data);
             }
 
-            br.close();
-            bw.close();
+            fis.close();
+            fos.close();
 
             System.out.println("Backup created successfully!");
 
@@ -48,7 +44,6 @@ public class DigitalDiary {
             System.out.println("Error: Could not create backup.");
         }
     }
-
 
     public static void main(String[] args) {
 
